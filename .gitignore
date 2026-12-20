@@ -1,0 +1,25 @@
+# secrets and keys: never commit
+keys/
+.env
+.env.*
+!.env.example
+*.keypair.json
+id.json
+
+# build output
+node_modules/
+target/
+.anchor/
+.next/
+.vercel/
+test-ledger/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+spikes/node_modules/
+web/node_modules/
