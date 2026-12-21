@@ -45,7 +45,7 @@ export function legsBudget(levs: number[]): number {
 }
 
 export function fmtPx(px: bigint | undefined, expo: number): string {
-  if (px === undefined) return "…";
+  if (px === undefined) return "â€¦";
   const v = Number(px) * Math.pow(10, expo);
   if (v >= 1000) return "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
   if (v >= 1) return "$" + v.toFixed(3);

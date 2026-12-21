@@ -112,14 +112,14 @@ export async function startMatch(id: bigint) {
       const onBase = info.owner.equals(PROGRAM_ID);
       let m: MatchAcc;
       if (onBase) {
-        m = decodeMatch(pb.coder.accounts.decode("Match", info.data));
+        m = decodeMatch(pb.coder.accounts.decode("match", info.data));
         set({ layer: "base" });
       } else {
         if (!tee) tee = await teeConn(kp);
         if (!pt) pt = programOn(tee, kp);
         const ti = await tee.getAccountInfo(mKey);
         if (!ti) { set({ layer: "tee" }); return setTimeout(loop, 700); }
-        m = decodeMatch(pt.coder.accounts.decode("Match", ti.data));
+        m = decodeMatch(pt.coder.accounts.decode("match", ti.data));
         set({ layer: "tee" });
       }
       set({ match: m });
@@ -150,7 +150,7 @@ export async function startMatch(id: bigint) {
         let myPick: PickAcc | null = null, oppPick: PickAcc | null = null;
         pis.forEach((a, i) => {
           if (!a) return;
-          const p = decodePick(pt.coder.accounts.decode("Pick", a.data));
+          const p = decodePick(pt.coder.accounts.decode("pick", a.data));
           if (humans[i].equals(kp.publicKey)) myPick = p; else oppPick = p;
         });
         set({ myPick, oppPick });
@@ -161,6 +161,16 @@ export async function startMatch(id: bigint) {
           const feeds = await tee.getMultipleAccountsInfo(feedsFor(m.board));
           set({ prices: feeds.map((f) => (f ? decodeFeed(f.data) ?? undefined : undefined)) });
         } catch {}
+        if (m.status >= 5) {
+          const pis = await base.getMultipleAccountsInfo(picks);
+          let myPick: PickAcc | null = null, oppPick: PickAcc | null = null;
+          pis.forEach((a, i) => {
+            if (!a || !a.owner.equals(PROGRAM_ID)) return;
+            const p = decodePick(pb.coder.accounts.decode("pick", a.data));
+            if (humans[i].equals(kp.publicKey)) myPick = p; else oppPick = p;
+          });
+          if (myPick || oppPick) set({ myPick, oppPick });
+        }
       }
 
       // 3. drive the state machine (idempotent kicks)
