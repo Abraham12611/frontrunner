@@ -13,9 +13,9 @@ export async function POST(req: Request) {
     const k = to.toBase58();
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "?";
     const now = Date.now();
-    for (const key of [k, ip]) {
+    for (const [key, win] of [[k, 10 * 60_000], [`ip:${ip}`, 60_000]] as const) {
       const last = seen.get(key) || 0;
-      if (now - last < 10 * 60_000) return NextResponse.json({ error: "One drip per 10 minutes. Try faucet.solana.com" }, { status: 429 });
+      if (now - last < win) return NextResponse.json({ error: "One drip per 10 minutes. Try faucet.solana.com" }, { status: 429 });
     }
     const raw = process.env.FRONTRUNNER_FAUCET_KEYPAIR;
     if (!raw) return NextResponse.json({ error: "faucet not configured" }, { status: 500 });
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     if (bal > 1e9) return NextResponse.json({ error: "You already have enough test SOL" }, { status: 400 });
     const tx = new Transaction().add(SystemProgram.transfer({ fromPubkey: kp.publicKey, toPubkey: to, lamports: DRIP }));
     const sig = await sendAndConfirmTransaction(conn, tx, [kp], { commitment: "confirmed" });
-    seen.set(k, now); seen.set(ip, now);
+    seen.set(k, now); seen.set(`ip:${ip}`, now);
     return NextResponse.json({ sig });
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message || e).slice(0, 160) }, { status: 500 });

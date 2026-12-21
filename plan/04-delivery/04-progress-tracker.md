@@ -129,3 +129,21 @@ Update at every gate and when a task closes. Columns: ID, task, owner (A agent, 
 
 - Sun 20 Dec 19:36 CET: request received; research started.
 - Sun 20 Dec ~21:00: plan complete (this folder). Key findings: deadline is Tue 11:00 CET; oracle feeds live on the TEE; Fish credits expire Dec 22 01:01 UTC.
+
+## Status update: Mon 21 Dec 2026, ~10:20 CET
+
+| Item | State |
+|---|---|
+| P0 box, wallets, assets | Done. Codespace recreated on this repo, deploy key read-only. 17 images, 8 SFX + 14 library clips, 15 announcer lines |
+| Spikes S1-S5 | All passed in one e2e run: TEE delegation, private permission (stranger read = null, public after lock), Hydra crank lock + settle on time, VRF deal 2.8-4.1 s, in-program oracle reads. No fallback needed |
+| P1 program | Done and deployed: `3hQEkcT2bcmjicgzCjXzgxKQJDHBaR4yb3jjZ6UhMkiv` (SBPF v3, Agave 4.5.0 CLI). 7 unit tests pass |
+| P2 client MVP | Done: lobby, match page (dealing, setup, draft, reveal, battle, result), burner + faucet, kicker fallback |
+| P3 moves, duel, juice | Done: 4 moves, duel via link, SFX + announcer, confetti, shake, vignette, tug bar |
+| P4 | README, `/how` proof page, `docs/SUBMISSION.md`, `docs/VIDEO-SCRIPT.md`. Deployed to https://frontrunner-blitz.vercel.app |
+| Tests | `web/scripts/e2e.mjs` (headless chain), `web/scripts/ui-test.mjs` (full House match in Edge), `web/scripts/ui-duel.mjs` (two browsers) |
+
+Findings recorded as decisions:
+- TEE runs ~100 slots/s (not 130): crank interval 50 slots, first tick at draft end minus 0.5 s.
+- devnet-tee reports MagicBlock validator 2.1.3; SDK 0.18.2 still works for delegation, permissions, Hydra and commit.
+- Anchor 1.2 `anchor build` rewrites `declare_id` from `target/deploy/*-keypair.json` and switches the Solana CLI; `scripts/box/ship.sh` pins both.
+- Laptop to TEE round trip ~300 ms, so rollup tx send-to-confirm is ~0.9-1.3 s from West Africa.
