@@ -1,4 +1,2 @@
-cargo fetch -q 2>&1 | tail -3
 R=$(ls -d ~/.cargo/registry/src/*/ephemeral-rollups-sdk-0.18.2)
-cd $R; find src -name '*.rs' | head -80; cat Cargo.toml | grep -A12 '\[features\]'; ls ~/.cargo/registry/src/*/ | grep -E 'hydra|session|vrf|magic'
-
+cd $R/src; wc -l access_control/instructions/*ephemeral* crank/hydra.rs vrf.rs ephem/mod.rs ephem/commit_intent_builder.rs lib.rs; cat access_control/instructions/create_ephemeral_permission.rs; cat access_control/instructions/update_ephemeral_permission.rs | head -80; cat access_control/structs/ephemeral_permission.rs | head -60; cat access_control/structs/member.rs | head -60
