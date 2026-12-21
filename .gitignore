@@ -23,3 +23,5 @@ Thumbs.db
 *.log
 spikes/node_modules/
 web/node_modules/
+# raw generated assets (processed copies live in web/public)
+assets/raw/
