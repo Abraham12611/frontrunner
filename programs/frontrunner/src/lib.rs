@@ -1,4 +1,6 @@
-﻿
+﻿use anchor_lang::prelude::*;
+use anchor_lang::system_program::{transfer, Transfer};
+
 use ephemeral_rollups_sdk::access_control::{
     instructions::{CloseEphemeralPermissionCpi, CreateEphemeralPermissionCpi, UpdateEphemeralPermissionCpi},
     structs::{EphemeralMembersArgs, EphemeralPermission, Member, PERMISSION_SEED, TX_BALANCES_FLAG, TX_LOGS_FLAG, TX_MESSAGE_FLAG},
@@ -163,9 +165,6 @@ pub mod frontrunner {
         }
 
         let sp = ctx.accounts.system_program.key();
-        let pay = |to: AccountInfo<'_>, amt: u64| -> Result<()> {
-            transfer(CpiContext::new(sp, Transfer { from: ctx.accounts.creator.to_account_info(), to }), amt)
-        };
         let cr = ctx.accounts.creator.to_account_info();
         pay(sp, cr.clone(), ctx.accounts.vault.to_account_info(), stake)?;
         pay(sp, cr.clone(), ctx.accounts.match_acc.to_account_info(), RENT_MATCH)?;
