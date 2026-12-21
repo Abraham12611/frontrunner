@@ -192,6 +192,8 @@ function onStatus(prev: number, m: MatchAcc) {
   if (m.status === 3) { bus.emit("reveal"); feedEvt({ who: "Crank", text: "Picks locked and revealed. Entry prices stamped.", tone: "info" }); }
   if (m.status === 4) { bus.emit("time"); feedEvt({ who: "Crank", text: "Time! Scores settled inside the rollup.", tone: "info" }); }
   if (m.status === 6) bus.emit("paid");
+  const steps = get().steps.map((s) => (s.state === "doing" && ((s.key === "finalize" && m.status >= 5) || (s.key === "payout" && m.status >= 6) || (s.key === "begin" && m.status >= 2) || (s.key === "delegate" && m.status >= 2)) ? { ...s, state: "done" as const } : s));
+  set({ steps });
 }
 
 async function drive(m: MatchAcc, onBase: boolean, picks: PublicKey[], kp: Keypair, pb: any, pt: any, mKey: PublicKey) {
