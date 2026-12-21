@@ -94,6 +94,10 @@ fn read_price(feed: &AccountInfo, pool_idx: u8, now: i64) -> Result<i64> {
     Ok(price)
 }
 
+fn pay<'info>(sp: Pubkey, from: AccountInfo<'info>, to: AccountInfo<'info>, amt: u64) -> Result<()> {
+    transfer(CpiContext::new(sp, Transfer { from, to }), amt)
+}
+
 fn move_lamports(from: &AccountInfo, to: &AccountInfo, amount: u64) -> Result<()> {
     **from.try_borrow_mut_lamports()? = from.lamports().checked_sub(amount).ok_or(ProgramError::InsufficientFunds)?;
     **to.try_borrow_mut_lamports()? = to.lamports().checked_add(amount).ok_or(ProgramError::ArithmeticOverflow)?;
@@ -165,9 +169,10 @@ pub mod frontrunner {
         let pay = |to: AccountInfo<'_>, amt: u64| -> Result<()> {
             transfer(CpiContext::new(sp, Transfer { from: ctx.accounts.creator.to_account_info(), to }), amt)
         };
-        pay(ctx.accounts.vault.to_account_info(), stake)?;
-        pay(ctx.accounts.match_acc.to_account_info(), RENT_MATCH)?;
-        pay(ctx.accounts.pick.to_account_info(), RENT_PICK)?;
+        let cr = ctx.accounts.creator.to_account_info();
+        pay(sp, cr.clone(), ctx.accounts.vault.to_account_info(), stake)?;
+        pay(sp, cr.clone(), ctx.accounts.match_acc.to_account_info(), RENT_MATCH)?;
+        pay(sp, cr, ctx.accounts.pick.to_account_info(), RENT_PICK)?;
 
         let ix = create_request_randomness_ix_const(
             RequestRandomnessParams {
