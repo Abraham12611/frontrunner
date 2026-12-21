@@ -1,5 +1,5 @@
-use anchor_lang::prelude::*;
-use anchor_lang::solana_program::sysvar::SysvarId;
+﻿use anchor_lang::prelude::*;
+
 use anchor_lang::system_program::{transfer, Transfer};
 
 use ephemeral_rollups_sdk::access_control::{
@@ -161,9 +161,9 @@ pub mod frontrunner {
             p.bump = ctx.bumps.pick;
         }
 
-        let sp = ctx.accounts.system_program.to_account_info();
+        let sp = ctx.accounts.system_program.key();
         let pay = |to: AccountInfo<'_>, amt: u64| -> Result<()> {
-            transfer(CpiContext::new(sp.clone(), Transfer { from: ctx.accounts.creator.to_account_info(), to }), amt)
+            transfer(CpiContext::new(sp, Transfer { from: ctx.accounts.creator.to_account_info(), to }), amt)
         };
         pay(ctx.accounts.vault.to_account_info(), stake)?;
         pay(ctx.accounts.match_acc.to_account_info(), RENT_MATCH)?;
@@ -233,13 +233,13 @@ pub mod frontrunner {
         p.match_key = match_key;
         p.owner = joiner;
         p.bump = ctx.bumps.pick;
-        let sp = ctx.accounts.system_program.to_account_info();
+        let sp = ctx.accounts.system_program.key();
         let from = ctx.accounts.joiner.to_account_info();
         for (to, amt) in [
             (ctx.accounts.vault.to_account_info(), stake),
             (ctx.accounts.pick.to_account_info(), RENT_PICK),
         ] {
-            transfer(CpiContext::new(sp.clone(), Transfer { from: from.clone(), to }), amt)?;
+            transfer(CpiContext::new(sp, Transfer { from: from.clone(), to }), amt)?;
         }
         Ok(())
     }
@@ -533,12 +533,16 @@ pub mod frontrunner {
         require!(l.flags & (F_CASHED | F_DEAD) == 0, E::LegFrozen);
         let px = read_price(&ctx.accounts.feed_cur, m.board[l.slot as usize & 7], t)?;
         let cur = logic::leg_value(&l, px);
+        if kind == MV_BOOST {
+            require!(p.boosts_used < MAX_BOOSTS, E::BoostUsed);
+        }
         let nl = &mut p.legs[leg as usize];
         if cur <= 0 {
             nl.flags |= F_DEAD;
             nl.base_val = 0;
             return Ok(());
         }
+        let mut boosted = false;
         match kind {
             MV_CASH => {
                 nl.base_val = cur;
@@ -550,11 +554,10 @@ pub mod frontrunner {
                 nl.dir = -nl.dir;
             }
             MV_BOOST => {
-                require!(p.boosts_used < MAX_BOOSTS, E::BoostUsed);
                 nl.base_val = cur;
                 nl.base_px = px;
                 nl.lev = (nl.lev as u32 * 2).min(LEV_MAX as u32) as u8;
-                p.boosts_used += 1;
+                boosted = true;
             }
             MV_SWAP => {
                 require!(arg < BOARD_SIZE as u8 && arg != l.slot, E::BadLeg);
@@ -564,6 +567,9 @@ pub mod frontrunner {
                 nl.slot = arg;
             }
             _ => return err!(E::BadLeg),
+        }
+        if boosted {
+            p.boosts_used += 1;
         }
         p.fees_paid += MOVE_FEE_PTS;
         p.moves_used += 1;
@@ -923,6 +929,6 @@ impl<'info> Finalize<'info> {
 // silence unused warnings for imports kept for later stages
 #[allow(dead_code)]
 fn _unused() {
-    let _ = (PERMISSION_SEED, ephemeral_rent as fn(u32) -> u64, Instructions::id());
+    let _ = (PERMISSION_SEED, ephemeral_rent as fn(u32) -> u64);
 }
-use anchor_lang::solana_program::sysvar::instructions::Instructions;
+
