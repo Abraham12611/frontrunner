@@ -25,7 +25,7 @@ export function WalletChip() {
   useEffect(() => { refresh(); const t = setInterval(refresh, 8000); return () => clearInterval(t); }, [refresh]);
   const drip = async () => {
     setBusy(true); setMsg(null);
-    try { await requestFaucet(); setMsg("+0.2 SOL"); setTimeout(refresh, 1500); }
+    try { await requestFaucet(); setMsg("+0.1 SOL"); setTimeout(refresh, 1500); }
     catch (e: any) { setMsg(e.message); }
     finally { setBusy(false); setTimeout(() => setMsg(null), 4000); }
   };

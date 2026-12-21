@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
 
 export const runtime = "nodejs";
-const DRIP = 0.2e9;
+const DRIP = 0.1e9;
 const seen = new Map<string, number>();
 
 export async function POST(req: Request) {
