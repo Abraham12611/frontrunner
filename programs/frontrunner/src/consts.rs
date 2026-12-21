@@ -30,8 +30,10 @@ pub const STAKES: [u64; 2] = [10_000_000, 50_000_000];
 pub const RENT_MATCH: u64 = 2_000_000;
 pub const RENT_PICK: u64 = 1_000_000;
 
-pub const TICK_INTERVAL_SLOTS: u64 = 130;
-pub const TICK_COUNT: u64 = 460;
+/// Measured on devnet-tee 2026-12-21: ~100 slots/s.
+pub const TEE_SLOTS_PER_SEC: u64 = 100;
+pub const TICK_INTERVAL_SLOTS: u64 = 50;
+pub const TICK_COUNT: u64 = 800;
 
 pub const ORACLE_PROGRAM: Pubkey = pubkey!("PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd");
 pub const TEE_VALIDATOR: Pubkey = pubkey!("MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo");

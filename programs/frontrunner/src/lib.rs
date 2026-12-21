@@ -1,4 +1,4 @@
-﻿use anchor_lang::prelude::*;
+use anchor_lang::prelude::*;
 use anchor_lang::system_program::{transfer, Transfer};
 
 use ephemeral_rollups_sdk::access_control::{
@@ -348,7 +348,7 @@ pub mod frontrunner {
             &CreateArgs {
                 seed,
                 authority: creator.to_bytes(),
-                start_slot: slot + TICK_INTERVAL_SLOTS * (DRAFT_SECS as u64 - 1),
+                start_slot: slot + TEE_SLOTS_PER_SEC * DRAFT_SECS as u64 - TICK_INTERVAL_SLOTS,
                 interval_slots: TICK_INTERVAL_SLOTS,
                 remaining: TICK_COUNT,
                 priority_tip: 0,
