@@ -1,0 +1,166 @@
+{
+    "note":  "Frontrunner asset pool. index = on-chain pool index. feed = MagicBlock pricing-oracle PDA (seeds: price_feed, pyth-lazer, \u003cpythLazerId\u003e) owned by PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd. Verified live on devnet-tee.magicblock.app on 2026-12-20.",
+    "oracleProgram":  "PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd",
+    "assets":  [
+                   {
+                       "index":  0,
+                       "symbol":  "SOL",
+                       "name":  "SOL",
+                       "class":  "major",
+                       "pythLazerId":  6,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu"
+                   },
+                   {
+                       "index":  1,
+                       "symbol":  "BTC",
+                       "name":  "BTC",
+                       "class":  "major",
+                       "pythLazerId":  1,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "71wtTRDY8Gxgw56bXFt2oc6qeAbTxzStdNiC425Z51sr"
+                   },
+                   {
+                       "index":  2,
+                       "symbol":  "ETH",
+                       "name":  "ETH",
+                       "class":  "major",
+                       "pythLazerId":  2,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "5vaYr1hpv8yrSpu8w3K95x22byYxUJCCNCSYJtqVWPvG"
+                   },
+                   {
+                       "index":  3,
+                       "symbol":  "BNB",
+                       "name":  "BNB",
+                       "class":  "major",
+                       "pythLazerId":  15,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "BYcDWZKZcGo8y3252xkK9ZrLoRoeMFaixWD6SoeW12fs"
+                   },
+                   {
+                       "index":  4,
+                       "symbol":  "XRP",
+                       "name":  "XRP",
+                       "class":  "major",
+                       "pythLazerId":  14,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "6ghNHfjf5YP1aKtpAfdHK1KrtKEm5Ww6SaDffDTxf5xX"
+                   },
+                   {
+                       "index":  5,
+                       "symbol":  "DOGE",
+                       "name":  "DOGE",
+                       "class":  "major",
+                       "pythLazerId":  13,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "Gi5NTTpv9bzBQTgjKyqczJPtSbH1ojebLFgRrP3JKZYZ"
+                   },
+                   {
+                       "index":  6,
+                       "symbol":  "HYPE",
+                       "name":  "HYPE",
+                       "class":  "major",
+                       "pythLazerId":  110,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "CxEkVoCUwSAprvAhdWRPH63JeioQVNDtyZYEMRXuLu6x"
+                   },
+                   {
+                       "index":  7,
+                       "symbol":  "SUI",
+                       "name":  "SUI",
+                       "class":  "major",
+                       "pythLazerId":  11,
+                       "exponent":  -8,
+                       "channel":  "fixed_rate@50ms",
+                       "feed":  "5WLZBMYdJ9PyNLEVxUumz9XZ11446L6dEPHGkPGehJ2j"
+                   },
+                   {
+                       "index":  8,
+                       "symbol":  "BONK",
+                       "name":  "BONK",
+                       "class":  "meme",
+                       "pythLazerId":  9,
+                       "exponent":  -10,
+                       "channel":  "real_time",
+                       "feed":  "4WWpu2fva3uZjmZS95fezYFfoydmYi3PU7ApnqG9cYss"
+                   },
+                   {
+                       "index":  9,
+                       "symbol":  "WIF",
+                       "name":  "WIF",
+                       "class":  "meme",
+                       "pythLazerId":  10,
+                       "exponent":  -8,
+                       "channel":  "real_time",
+                       "feed":  "Cy6KSY9DCcJ5HiKL3H4ir6XiSC1PczCCJj7LEe9Y8A7x"
+                   },
+                   {
+                       "index":  10,
+                       "symbol":  "PEPE",
+                       "name":  "PEPE",
+                       "class":  "meme",
+                       "pythLazerId":  4,
+                       "exponent":  -10,
+                       "channel":  "real_time",
+                       "feed":  "4vNPKfsD743Qixa993s4woso36m69H3uuqcnj6GMdH7x"
+                   },
+                   {
+                       "index":  11,
+                       "symbol":  "FARTCOIN",
+                       "name":  "FARTCOIN",
+                       "class":  "meme",
+                       "pythLazerId":  182,
+                       "exponent":  -8,
+                       "channel":  "fixed_rate@50ms",
+                       "feed":  "CVFcoSKcJZGMDv9xJWNERXxHjs7KcT3RYBPLCHdG2Jok"
+                   },
+                   {
+                       "index":  12,
+                       "symbol":  "POPCAT",
+                       "name":  "POPCAT",
+                       "class":  "meme",
+                       "pythLazerId":  130,
+                       "exponent":  -8,
+                       "channel":  "fixed_rate@200ms",
+                       "feed":  "AuiyyRtjbTfrnoALr48n8yzXTNYN96Q2Rrh9bBirLHdc"
+                   },
+                   {
+                       "index":  13,
+                       "symbol":  "PENGU",
+                       "name":  "PENGU",
+                       "class":  "meme",
+                       "pythLazerId":  97,
+                       "exponent":  -8,
+                       "channel":  "fixed_rate@200ms",
+                       "feed":  "4guYu7di8tSfFgt7hWntxr2v4ZJLf6yp4X8Dq7ECEbqW"
+                   },
+                   {
+                       "index":  14,
+                       "symbol":  "TRUMP",
+                       "name":  "TRUMP",
+                       "class":  "meme",
+                       "pythLazerId":  203,
+                       "exponent":  -8,
+                       "channel":  "fixed_rate@200ms",
+                       "feed":  "C2UFtZHYkcNR6a1Z7chMd82UwYDZZN2SNVhSFoiksCKZ"
+                   },
+                   {
+                       "index":  15,
+                       "symbol":  "JUP",
+                       "name":  "JUP",
+                       "class":  "meme",
+                       "pythLazerId":  92,
+                       "exponent":  -8,
+                       "channel":  "fixed_rate@200ms",
+                       "feed":  "G2kZYbT2e2qig54RH8FY6G5ihq1QsxTZsNVuAZMV7AW2"
+                   }
+               ]
+}
