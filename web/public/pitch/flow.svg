@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d0f42"/><stop offset="1" stop-color="#0b0618"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c6ff3d"/></marker>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <text x="40" y="48" fill="#fff" font-size="22" font-weight="800">One match, about 6 minutes</text>
+  <g font-size="15" fill="#fff">
+    <g transform="translate(40,80)"><rect width="200" height="170" rx="18" fill="#2a1760" stroke="#2ee6ff" stroke-width="2"/>
+      <text x="18" y="34" font-size="13" fill="#2ee6ff" font-weight="800">1 · DEAL</text><text x="18" y="64" font-weight="700">Stake into a vault</text><text x="18" y="88" fill="#b9b0d9">VRF deals 8 of 16</text><text x="18" y="112" fill="#b9b0d9">tokens</text><text x="18" y="150" font-size="12" fill="#ffc83d">Solana · ~3 s</text></g>
+    <g transform="translate(270,80)"><rect width="200" height="170" rx="18" fill="#2a1760" stroke="#c6ff3d" stroke-width="2"/>
+      <text x="18" y="34" font-size="13" fill="#c6ff3d" font-weight="800">2 · DRAFT BLIND</text><text x="18" y="64" font-weight="700">3 legs, long/short</text><text x="18" y="88" fill="#b9b0d9">1-50x, budget 75</text><text x="18" y="112" fill="#b9b0d9">Picks are private</text><text x="18" y="150" font-size="12" fill="#ffc83d">TEE rollup · 30 s</text></g>
+    <g transform="translate(500,80)"><rect width="200" height="170" rx="18" fill="#2a1760" stroke="#ff3d8b" stroke-width="2"/>
+      <text x="18" y="34" font-size="13" fill="#ff3d8b" font-weight="800">3 · LOCK + REVEAL</text><text x="18" y="64" font-weight="700">Crank stamps prices</text><text x="18" y="88" fill="#b9b0d9">House legs created</text><text x="18" y="112" fill="#b9b0d9">Picks flip public</text><text x="18" y="150" font-size="12" fill="#ffc83d">Hydra crank · on time</text></g>
+    <g transform="translate(730,80)"><rect width="200" height="170" rx="18" fill="#2a1760" stroke="#c6ff3d" stroke-width="2"/>
+      <text x="18" y="34" font-size="13" fill="#c6ff3d" font-weight="800">4 · BATTLE</text><text x="18" y="64" font-weight="700">Live oracle prices</text><text x="18" y="88" fill="#b9b0d9">12 free moves: cash,</text><text x="18" y="112" fill="#b9b0d9">flip, boost, swap</text><text x="18" y="150" font-size="12" fill="#ffc83d">TEE rollup · 5 min · 0 fees</text></g>
+    <g transform="translate(960,80)"><rect width="200" height="170" rx="18" fill="#2a1760" stroke="#ffc83d" stroke-width="2"/>
+      <text x="18" y="34" font-size="13" fill="#ffc83d" font-weight="800">5 · SETTLE</text><text x="18" y="64" font-weight="700">Crank scores</text><text x="18" y="88" fill="#b9b0d9">Commit to Solana</text><text x="18" y="112" fill="#b9b0d9">Winner paid (98%)</text><text x="18" y="150" font-size="12" fill="#ffc83d">Solana · seconds</text></g>
+  </g>
+  <g stroke="#c6ff3d" stroke-width="3" marker-end="url(#a)"><line x1="242" y1="165" x2="266" y2="165"/><line x1="472" y1="165" x2="496" y2="165"/><line x1="702" y1="165" x2="726" y2="165"/><line x1="932" y1="165" x2="956" y2="165"/></g>
+</svg>

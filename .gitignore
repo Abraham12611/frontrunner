@@ -25,3 +25,20 @@ spikes/node_modules/
 web/node_modules/
 # raw generated assets (processed copies live in web/public)
 assets/raw/
+
+# local-only: planning, notes, evidence, ops helpers (never pushed)
+AGENTS.md
+docs/
+plan/
+evidence/
+spikes/
+assets/prompts/
+scripts/box/
+scripts/cs.ps1
+scripts/contact-sheet.mjs
+web/scripts/dbg.mjs
+web/scripts/balances.mjs
+web/scripts/fund-faucet.mjs
+web/scripts/probe.mjs
+web/scripts/shots.mjs
+scripts/pitch-assets.mjs

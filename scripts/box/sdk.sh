@@ -1,1 +1,0 @@
-cd $(ls -d ~/.cargo/registry/src/*/ephemeral-vrf-sdk-0.18.2)/src; sed -n 1,130p instructions.rs; grep -n 'pub struct RequestRandomnessParams' -A14 types.rs instructions.rs; ls; cat ../../ephemeral-vrf-sdk-vrf-macro-0.18.2/src/lib.rs | sed -n 112,150p
